@@ -1,0 +1,39 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  SCOPE — <NOM DU PROGRAMME>
+# ═══════════════════════════════════════════════════════════════════════════
+#  Plateforme        : HackerOne | YesWeHack | Intigriti | Bugcrowd
+#  URL du programme  : https://...
+#  Type              : PAID | VDP            ⚠️ VDP = souvent 0 € (réputation only)
+#  Récompenses       : ex. 100–1500 € / sévérité
+#  Scan automatisé   : AUTORISÉ | INTERDIT   ⚠️ LIS la policy — beaucoup l'interdisent
+#  Rate-limit imposé : ex. 5 req/s max
+#  Identif requise   : header ex. `X-Bug-Bounty: <ton-handle>` (si demandé)
+#  Règles clés       : ❌ DoS  ❌ social-eng  ❌ spam  ❌ data exfil massive
+#                      ✅ comptes de TEST uniquement  ✅ stop si prod impactée
+#  Policy relue le   : YYYY-MM-DD   (re-vérifier le scope avant CHAQUE session)
+# ───────────────────────────────────────────────────────────────────────────
+#  FORMAT (lu par safe-run.sh / recon-scope.sh / bb-monitor.sh) :
+#    • ligne nue           → IN-SCOPE          (ex:  api.example.com)
+#    • *.domaine           → wildcard          (ex:  *.example.com)
+#    • !domaine            → HORS-SCOPE         (prioritaire, ex:  !blog.example.com)
+#    • #                   → commentaire (ignoré)
+#  Décommente/édite les lignes ci-dessous. Tant qu'elles sont en commentaire,
+#  les outils REFUSENT de tourner (sécurité = pas de scope = pas de test).
+# ───────────────────────────────────────────────────────────────────────────
+
+# ─── IN SCOPE ───────────────────────────────────────────────────────────────
+# *.example.com
+# example.com
+# api.example.com
+
+# ─── OUT OF SCOPE (! = prioritaire sur l'in-scope) ──────────────────────────
+# !blog.example.com           # ex. WordPress géré par un prestataire tiers
+# !status.example.com         # ex. statuspage hébergée ailleurs
+# !*.internal.example.com     # ex. environnements internes
+
+# ─── CHECKLIST AVANT DE CHASSER ─────────────────────────────────────────────
+#  [ ] Compte plateforme créé + 2FA active
+#  [ ] Policy lue ENTIÈREMENT, scope ci-dessus rempli depuis la policy
+#  [ ] Type (PAID/VDP) + scan auto (oui/non) notés en tête
+#  [ ] Compte de test créé sur la cible (pas de compte d'un vrai user)
+#  [ ] Header d'identification configuré si le programme l'exige

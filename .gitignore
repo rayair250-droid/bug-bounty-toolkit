@@ -1,0 +1,24 @@
+# ── Whitelist : on ne versionne QUE les artefacts maison ──────────────────────
+# (les outils clonés/binaires/venvs/wordlists = réinstallables via BUG_BOUNTY_REPOS.md ;
+#  les données de chasse + scopes réels = locaux/sensibles, jamais committés)
+
+# 1. Tout ignorer par défaut
+/*
+
+# 2. Ré-inclure les docs racine (mes écrits)
+!/.gitignore
+!/BUG_BOUNTY_REPOS.md
+!/BLUETEAM_SECURE_CODING.md
+!/README.md
+
+# 3. Ré-inclure scripts/ mais seulement mes scripts + playbook + template de scope
+!/scripts
+/scripts/*
+!/scripts/*.sh
+!/scripts/HUNTING.md
+!/scripts/scopes
+/scripts/scopes/*
+!/scripts/scopes/_TEMPLATE.txt
+
+# Note : scripts/bb-toolkit (repo git propre), monitor-data/, recon-out/,
+# scripts/scopes/<programme>.txt (scopes réels) = volontairement NON trackés.
