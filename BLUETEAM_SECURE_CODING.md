@@ -5,7 +5,7 @@ Complément défensif du toolkit offensif (cf. `BUG_BOUNTY_REPOS.md`).
 ## 📘 Ressources secure coding / hygiène (docs — à lire, pas à exécuter)
 
 - `secure-coding/CheatSheetSeries` — **LA** référence du code sécurisé. Index : `cheatsheets/`.
-  Pertinents iD_i2 : `Authentication`, `Session_Management`, `REST_Security`, `CSRF_Prevention`,
+  Pertinents pour une app web : `Authentication`, `Session_Management`, `REST_Security`, `CSRF_Prevention`,
   `SQL_Injection_Prevention`, `Cryptographic_Storage`, `Secrets_Management`, `Input_Validation`.
 - `secure-coding/ASVS` — Application Security Verification Standard (checklist L1/L2/L3). Dossier `5.0/`.
 - `secure-coding/proactive-controls` — top 10 contrôles proactifs côté dev.
@@ -38,19 +38,20 @@ Binaires :
 - **volatility3** (`blueteam/.venv-vol/bin/vol`) : forensics mémoire.
   `blueteam/.venv-vol/bin/vol -f dump.raw windows.pslist`
 
-## 🎯 Quick wins sur le backend iD_i2 (hygiène code)
+## 🎯 Quick wins sur un backend web (hygiène code)
+
+Remplace `./backend` par le chemin de ton projet.
 
 ```bash
 cd ~/tools
 # SAST Python sur le backend
-sast/.venv/bin/bandit -r /home/urahara/Bureau/id_i2_backend/backend/app
+sast/.venv/bin/bandit -r ./backend/app
 # Règles secure-defaults + OWASP
-sast/.venv/bin/semgrep --config "p/python" --config "p/secure-defaults" \
-  /home/urahara/Bureau/id_i2_backend/backend
+sast/.venv/bin/semgrep --config "p/python" --config "p/secure-defaults" ./backend
 # Vulns dépendances
-~/go/bin/osv-scanner scan -r /home/urahara/Bureau/id_i2_backend/backend
+~/go/bin/osv-scanner scan -r ./backend
 # Fuite de secrets dans l'historique
-sast/.venv/bin/detect-secrets scan /home/urahara/Bureau/id_i2_backend/backend
+sast/.venv/bin/detect-secrets scan ./backend
 ```
 
-Note scope : SAST/secrets sur iD_i2 = OK (c'est ton code). blueteam DFIR/detection = usage général.
+Note scope : SAST/secrets sur ton propre code = OK. blueteam DFIR/detection = usage général.

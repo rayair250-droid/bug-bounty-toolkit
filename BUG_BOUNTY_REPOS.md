@@ -101,8 +101,8 @@ Orchestrateur :
   binaires du PATH ; lancer `install.sh` une fois si des outils manquent, sinon configurer
   `reconftw.cfg` pour pointer sur les binaires existants.
 
-Note scope: cloud/ + mobile/ sont hors périmètre iD_i2 (web). Présents pour usage bug bounty
-général uniquement, sur cibles autorisées.
+Note scope: cloud/ + mobile/ sont des compléments hors périmètre web app. Présents pour usage
+bug bounty général uniquement, sur cibles autorisées.
 
 ## Ajouts 2026-06-20 (gaps comblés)
 

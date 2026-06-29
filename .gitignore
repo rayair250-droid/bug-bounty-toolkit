@@ -10,6 +10,7 @@
 !/BUG_BOUNTY_REPOS.md
 !/BLUETEAM_SECURE_CODING.md
 !/README.md
+!/LICENSE
 
 # 3. Ré-inclure scripts/ mais seulement mes scripts + playbook + template de scope
 !/scripts
